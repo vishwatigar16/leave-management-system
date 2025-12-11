@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">Employee Dashboard</h3>
+
+<div class="row mb-4">
+    {% for bal in balances %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ bal.leave_type.name }}</h5>
+
+                    <p class="card-text mb-1">Total: {{ bal.total_days }}</p>
+
+                    <p class="card-text mb-1">
+                        Used:
+                        <strong>{{ bal.used_days }}</strong>
+                    </p>
+
+                    <p class="card-text">
+                        Remaining:
+                        <strong>{{ bal.total_days|add:bal.used_days }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No leave balance configured. Contact your manager/admin.</p>
+    {% endfor %}
+</div>
+
+<h5>Recent Leave Applications</h5>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        {% for leave in recent_leaves %}
+            <tr>
+                <td>{{ leave.leave_type.name }}</td>
+                <td>{{ leave.start_date }}</td>
+                <td>{{ leave.end_date }}</td>
+                <td>
+                    {% if leave.status == 'PENDING' %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif leave.status == 'APPROVED' %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif leave.status == 'REJECTED' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Cancelled</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="text-center">No leave applications yet.</td></tr>
+        {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

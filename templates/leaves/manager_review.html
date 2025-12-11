@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block content %}
+<h3 class="mb-3">Review Leave Request</h3>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h5>Employee: {{ leave.user.username }}</h5>
+        <p class="mb-1"><strong>Type:</strong> {{ leave.leave_type.name }}</p>
+        <p class="mb-1"><strong>Duration:</strong> {{ leave.start_date }} to {{ leave.end_date }}</p>
+        <p class="mb-1"><strong>Reason:</strong> {{ leave.reason }}</p>
+        <p class="mb-0"><strong>Current Status:</strong> {{ leave.get_status_display }}</p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Decision</label><br>
+                {{ form.decision }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Manager Comment</label>
+                {{ form.manager_comment }}
+            </div>
+            <button type="submit" class="btn btn-success">Submit Decision</button>
+            <a href="{% url 'manager_requests' %}" class="btn btn-secondary ms-2">Back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

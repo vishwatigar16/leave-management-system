@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Team Leave Calendar (Next 30 Days)</h3>
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Employees on Leave</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for day, leaves in day_entries %}
+            <tr>
+                <td>{{ day }}</td>
+                <td>
+                    {% if leaves %}
+                        <ul class="mb-0">
+                            {% for leave in leaves %}
+                                <li>{{ leave.user.username }} ({{ leave.leave_type.name }}) [{{ leave.get_status_display }}]</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
